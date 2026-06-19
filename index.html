@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>mk体育 · 持续关注 | 再次访问</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8f6f1;
+            font-family: "Georgia", "Noto Serif SC", "Source Han Serif SC", serif;
+            color: #2c2c2c;
+            line-height: 1.7;
+            font-size: 1rem;
+            padding: 0 1.2rem;
+        }
+
+        .page-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            padding: 2.2rem 0 2.8rem;
+        }
+
+        /* 导航条——轻量、右对齐 */
+        .top-nav {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0.3rem 0 0.8rem;
+            border-bottom: 1px solid #e2dcd0;
+            margin-bottom: 2.8rem;
+        }
+
+        .top-nav a {
+            font-size: 0.9rem;
+            color: #4f4a42;
+            text-decoration: none;
+            letter-spacing: 0.4px;
+            padding: 0.2rem 1.2rem 0.2rem 0;
+            border-right: 1px solid #d4cec2;
+            margin-right: 1rem;
+            font-weight: 400;
+            transition: color 0.2s;
+        }
+
+        .top-nav a:last-child {
+            border-right: none;
+            margin-right: 0;
+            padding-right: 0;
+        }
+
+        .top-nav a:hover {
+            color: #a0714b;
+        }
+
+        /* hero 区域 — 收藏与再次访问 */
+        .hero-collect {
+            margin-bottom: 2.8rem;
+        }
+
+        .hero-collect h1 {
+            font-size: 2.2rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            color: #2b2620;
+            margin-bottom: 0.6rem;
+            line-height: 1.25;
+        }
+
+        .hero-collect .subhead {
+            font-size: 1.05rem;
+            color: #6b6459;
+            border-left: 3px solid #c5b8a5;
+            padding-left: 1.2rem;
+            margin: 1.2rem 0 1.6rem;
+        }
+
+        .hero-collect p {
+            margin-bottom: 1rem;
+            color: #3f3a33;
+        }
+
+        .hero-collect strong {
+            color: #7f6148;
+            font-weight: 600;
+        }
+
+        /* 引用块 / 提示框 */
+        .insight-box {
+            background: #efece5;
+            border-left: 6px solid #b3a287;
+            padding: 1.2rem 1.6rem;
+            margin: 1.8rem 0 2.2rem;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.95rem;
+        }
+
+        .insight-box .label {
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-size: 0.75rem;
+            color: #7e6d58;
+            margin-bottom: 0.4rem;
+        }
+
+        /* 三个场景模块 — 卡片风格 */
+        .scenes-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin: 2.5rem 0 2.8rem;
+        }
+
+        .scene-card {
+            flex: 1 1 220px;
+            background: #ffffffef;
+            border: 1px solid #e6dfd3;
+            border-radius: 10px;
+            padding: 1.6rem 1.4rem 1.8rem;
+            transition: box-shadow 0.25s, transform 0.15s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .scene-card:hover {
+            box-shadow: 0 6px 18px rgba(97, 78, 56, 0.06);
+            transform: translateY(-2px);
+        }
+
+        .scene-card h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            border-bottom: 1px dashed #d6cdbe;
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.9rem;
+            color: #3e362c;
+            letter-spacing: 0.3px;
+        }
+
+        .scene-card p {
+            font-size: 0.92rem;
+            color: #4a443b;
+            margin-bottom: 0.6rem;
+        }
+
+        .scene-card .meta {
+            font-size: 0.78rem;
+            color: #8f8473;
+            letter-spacing: 0.02em;
+            margin-top: 0.6rem;
+        }
+
+        /* 常见说明 / FAQ 摘要 */
+        .faq-summary {
+            background: transparent;
+            border-top: 1px solid #e0d8ca;
+            padding-top: 1.8rem;
+            margin: 1.8rem 0 2.4rem;
+        }
+
+        .faq-summary h2 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #3b352c;
+            margin-bottom: 1.2rem;
+            letter-spacing: 0.3px;
+        }
+
+        .faq-item {
+            padding: 0.6rem 0 0.8rem;
+            border-bottom: 1px dotted #ded3c3;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-item .q {
+            font-weight: 600;
+            color: #4f463a;
+            font-size: 0.95rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .faq-item .a {
+            font-size: 0.9rem;
+            color: #5f574b;
+            padding-left: 0.8rem;
+            border-left: 2px solid #d4c5b2;
+            margin-top: 0.15rem;
+        }
+
+        /* 底部、再次访问提示 */
+        .footer-note {
+            font-size: 0.8rem;
+            color: #8c8375;
+            border-top: 1px solid #e3dacd;
+            padding-top: 1.6rem;
+            margin-top: 1.2rem;
+            text-align: left;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-note .bookmark-tip {
+            background: #f1ede5;
+            padding: 0.25rem 1rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            color: #5b5143;
+        }
+
+        a {
+            color: #7f6349;
+            text-decoration: underline 1px solid #cbbca9;
+            text-underline-offset: 3px;
+            transition: color 0.15s;
+        }
+
+        a:hover {
+            color: #a0714b;
+            text-decoration-color: #a0714b;
+        }
+
+        /* 响应式 */
+        @media (max-width: 520px) {
+            body { padding: 0 0.9rem; }
+            .page-wrapper { padding: 1.6rem 0; }
+            .hero-collect h1 { font-size: 1.7rem; }
+            .top-nav { flex-wrap: wrap; justify-content: flex-start; }
+            .top-nav a { padding-right: 0.8rem; margin-right: 0.6rem; font-size: 0.8rem; }
+            .scenes-grid { gap: 1rem; }
+            .scene-card { flex: 1 1 100%; }
+            .footer-note { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+        }
+
+        @media (min-width: 700px) {
+            .hero-collect h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+    <!-- 轻量导航 -->
+    <nav class="top-nav">
+        <a href="https://home-portal-mk.com">mk体育</a>
+        <a href="https://home-portal-mk.com">mk体育</a>
+        <a href="https://home-portal-mk.com">mk体育</a>
+    </nav>
+
+    <!-- hero：从再次访问说起 -->
+    <div class="hero-collect">
+        <h1>再次打开，继续关注</h1>
+        <div class="subhead">
+            一个书签、一次收藏，让资讯路径不断延续。
+        </div>
+        <p>
+            无论间隔多久，重新回到 <a href="https://home-portal-mk.com">mk体育</a> 的页面，你总能快速定位到此前关注的动态。站内结构经过梳理，常用模块保持稳定——赛程、数据、观点分布在清晰的层级中，减少每次访问的认知负担。对于持续追踪某一联赛或队伍的使用者而言，这种一致性意味着效率。
+        </p>
+        <p>
+            收藏夹或浏览器书签栏里若能保留指向 <a href="https://home-portal-mk.com">mk体育</a> 的链接，再次点击时便直接进入熟悉的信息环境，免去检索步骤。页面风格与内容组织方式偏向文本优先，加载速度与阅读体验也相对友好。
+        </p>
+    </div>
+
+    <!-- 提示框：收藏习惯 -->
+    <div class="insight-box">
+        <div class="label">📌 持续访问建议</div>
+        <p>将 <a href="https://home-portal-mk.com">mk体育</a> 添加至浏览器书签或移动端主屏幕，便于下次直接打开。日常关注的部分赛事与专题通常保持在首页信息流前段，无需多次跳转。</p>
+    </div>
+
+    <!-- 三个场景模块 -->
+    <div class="scenes-grid">
+        <div class="scene-card">
+            <h3>赛历与进度</h3>
+            <p>赛季中后期，密集的赛程需要反复核对。此模块展示近期重点场次、已完赛结果以及未来三天对阵，减少在不同页面之间切换的频率。</p>
+            <div class="meta">更新频次：每日两次</div>
+        </div>
+        <div class="scene-card">
+            <h3>数据简表</h3>
+            <p>积分、射手榜、助攻榜以表格形式集中呈现。对于长期关注同一联赛的使用者，每次返回时可一眼看到排名变化，无需重新筛选。</p>
+            <div class="meta">数据源：联赛官方</div>
+        </div>
+        <div class="scene-card">
+            <h3>观点摘要</h3>
+            <p>精选自数家媒体的赛前分析与赛后复盘，篇幅控制在 300 字以内。适合通勤或短暂休息时快速阅读，保持信息连贯性。</p>
+            <div class="meta">来源：授权合作</div>
+        </div>
+    </div>
+
+    <!-- 常见说明 FAQ 摘要 -->
+    <div class="faq-summary">
+        <h2>常见说明 · 面向持续关注者</h2>
+        <div class="faq-item">
+            <div class="q">页面内容多久刷新？</div>
+            <div class="a">赛程与结果数据每日同步两次（早 8:00、晚 20:00）；观点摘要栏目在工作日更新，周末视赛事密度增加一次。</div>
+        </div>
+        <div class="faq-item">
+            <div class="q">如何快速回到之前读过的文章？</div>
+            <div class="a">站内没有单独的历史记录功能，建议使用浏览器自带的书签或阅读列表。若将 <a href="https://home-portal-mk.com">mk体育</a> 设为常驻标签页，也能在一定程度上保持浏览轨迹。</div>
+        </div>
+        <div class="faq-item">
+            <div class="q">移动端访问体验是否有差异？</div>
+            <div class="a">页面采用响应式布局，字体与卡片宽度会根据屏幕自适应。部分数据表格在窄屏下会转为横向滚动，不影响核心信息获取。</div>
+        </div>
+    </div>
+
+    <!-- 底部：再次访问与收藏提示 -->
+    <div class="footer-note">
+        <span>再次访问 · <a href="https://home-portal-mk.com">mk体育</a> 页面结构稳定，适合长期关注</span>
+        <span class="bookmark-tip">⌘+D / Ctrl+D 可添加书签</span>
+    </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wristyvajdbrian.github.io/home-portal-mk-com/sitemap.xml
